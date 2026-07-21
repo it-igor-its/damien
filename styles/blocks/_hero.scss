@@ -21,7 +21,7 @@
 
     @include mobile-above {
       &.background {
-        background: url("/images/background.svg") center/contain no-repeat;
+        background: url("../images/background.svg") center/contain no-repeat;
       }
     }
 
