@@ -1,0 +1,77 @@
+@use '../helpers' as *;
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: var(--border);
+  margin-bottom: 80px;
+  padding-bottom: 50px;
+
+  &__height {
+    height: 328px;
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+    align-items: center;
+
+    @include tablet {
+      height: 256px;
+    }
+
+    @include mobile-above {
+      &.background {
+        background: url("/images/background.svg") center/contain no-repeat;
+      }
+    }
+
+    @include mobile {
+      padding: 40px 16px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 25px;
+      align-items: flex-start
+    }
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-transform: uppercase;
+
+    &-description {
+      @include fluid-text(22, 14);
+
+      color: var(--color-grey-40);
+    }
+  }
+
+  &__info {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+
+    &-text {
+      @include fluid-text(58, 28);
+
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--color-white);
+    }
+  }
+
+  &__review {
+    font-weight: 500;
+    margin-top: 20px;
+
+    &-label {
+      @include fluid-text(18, 14);
+    }
+
+    &-total {
+      @include fluid-text(28, 20);
+    }
+  }
+}

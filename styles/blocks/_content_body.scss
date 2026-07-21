@@ -1,0 +1,15 @@
+@use '../helpers' as *;
+
+.content-body {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+
+  @include mobile {
+    flex-direction: column;
+  }
+
+  & > * {
+    flex: 1;
+  }
+}

@@ -1,0 +1,25 @@
+@use '../helpers' as *;
+
+.purple-link {
+  border-radius: var(--border-radius-purple);
+  padding: 18px 50px;
+  width: 130px;
+  height: 66px;
+  box-shadow: inset 4px 4px 17px 0 rgba(255, 255, 255, 0.28);
+  background: var(--color-purple-55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  @include tablet {
+    padding: 16px 40px;
+    width: 104px;
+    height: 56px;
+  }
+
+  @include mobile {
+    padding: 14px 30px;
+    width: 80px;
+    height: 48px;
+  }
+}

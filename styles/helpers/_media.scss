@@ -1,0 +1,53 @@
+$desktop: 1920px;
+
+$tablet: 1440px;
+$tablet_above: 1441px;
+
+$thousand: 1000px;
+$thousand-above: 1000px;
+
+$mobile: 767px;
+$mobile-above: 768px;
+
+
+@mixin desktop {
+  @media (max-width: $desktop) {
+    @content
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $tablet) {
+    @content
+  }
+}
+
+@mixin tablet-above {
+  @media (min-width: $tablet-above) {
+    @content
+  }
+}
+
+@mixin thousand {
+  @media (max-width: $thousand) {
+    @content
+  }
+}
+
+@mixin thousand-above {
+  @media (min-width: $thousand-above) {
+    @content
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content
+  }
+}
+
+@mixin mobile-above {
+  @media (min-width: $mobile-above) {
+    @content
+  }
+}

@@ -1,0 +1,24 @@
+@use '../helpers' as *;
+
+.button {
+  border-radius: var(--border-radius);
+  padding: 16px 24px;
+  height: var(--button-height);
+  font-weight: 500;
+  color: var(--color-white);
+  border: 1px solid transparent;
+  background: var(--gradient);
+  white-space: nowrap;
+
+  @include tablet {
+    padding: 14px 20px;
+  }
+
+  &.high-button {
+    height: 63px;
+  }
+
+  &:hover {
+    background: var(--gradient-alt);
+  }
+}

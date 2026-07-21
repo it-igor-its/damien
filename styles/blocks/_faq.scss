@@ -1,0 +1,67 @@
+@use '../helpers' as *;
+
+.faq {
+  display: flex;
+
+  @include mobile {
+    flex-direction: column;
+  }
+
+  &__column {
+    margin-top: -80px;
+    padding: 30px 0;
+
+    &:not(:last-child) {
+      border-right: var(--border);
+      @include mobile {
+        border-right: none;
+      }
+    }
+
+    &-item {
+      &:not(:last-child) {
+        border-bottom: var(--border);
+      }
+
+      @include mobile {
+        border-bottom: var(--border);
+      }
+    }
+  }
+
+  &__item {
+
+    &-header {
+      text-align: left;
+    }
+
+    &:has(.collapse-content.is-collapse) {
+      .arrow__collapse {
+        transform: rotate(180deg);
+      }
+    }
+
+    display: flex;
+    flex-direction: column;
+
+    &-button {
+      @include fluid-text(20, 16);
+
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-grey-70);
+      background-color: inherit;
+      border: none;
+      display: flex;
+      align-items: center;
+      column-gap: 40px;
+      justify-content: space-between;
+      padding: 30px 50px;
+    }
+
+    &-text {
+      overflow: hidden;
+      margin: -20px 142px 20px 50px;
+    }
+  }
+}

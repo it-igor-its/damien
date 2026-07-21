@@ -1,0 +1,135 @@
+@use '../helpers' as *;
+
+.header {
+  --heightHeader: 119px;
+  --heightMenu: 87px;
+
+  height: var(--heightHeader);
+  display: flex;
+  align-items: flex-end;
+  border-bottom: var(--border);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-dark-03);
+
+  @include tablet {
+    --heightMenu: 69px
+  }
+
+  &__overlay {
+    @include mobile-above {
+      display: contents;
+    }
+
+    @include mobile {
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      inset: 0;
+      padding: 1px;
+      background-color: var(--color-grey-40);
+      transition-duration: var(--transition-duration);
+      z-index: 2;
+      justify-content: center;
+      row-gap: 50px;
+
+
+      &:not(.is-active) {
+        @include hide;
+
+        translate: 100%;
+      }
+    }
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    column-gap: 10px;
+    position: relative;
+    border-inline: var(--border);
+    height: 100%;
+    align-items: flex-end;
+
+    @include mobile {
+      margin-inline: 16px;
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    margin-bottom: 46px;
+
+    @include tablet {
+      width: 110px;
+    }
+  }
+
+  &__menu {
+    &-list {
+      display: flex;
+      align-items: center;
+      height: var(--heightMenu);
+      overflow: hidden;
+      border-left: var(--border);
+      border-right: var(--border);
+      border-top: var(--border);
+      border-radius: 12px 12px 0 0;
+      font-weight: 500;
+
+      @include mobile {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border: none;
+        align-items: stretch;
+        border-radius: 0;
+        text-align: center;
+      }
+    }
+
+    &-item {
+
+      height: 100%;
+      &:hover {
+        background-color: var(--color-dark-12);
+        color: var(--color-white);
+      }
+
+
+      &:not(:last-child) {
+        border-right: var(--border);
+
+        @include mobile {
+          border-right: none;
+        }
+      }
+
+      &.is-active {
+        background-color: var(--color-dark-12);
+        color: var(--color-white)
+      }
+    }
+
+    &-link {
+      padding: 30px 40px;
+      white-space: nowrap;
+
+      @include tablet {
+        padding: 24px 30px;
+      }
+
+      @include thousand {
+        padding: 24px 24px;
+      }
+    }
+  }
+
+  &__button {
+    margin-bottom: 30px;
+  }
+}

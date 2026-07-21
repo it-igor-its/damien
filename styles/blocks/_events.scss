@@ -1,0 +1,20 @@
+@use '../helpers' as *;
+
+.events {
+  display: flex;
+  gap: 50px;
+  flex-direction: column;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__header {
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+}

@@ -1,0 +1,47 @@
+@use '../helpers' as *;
+
+.carousel {
+  padding: 20px;
+  background-color: var(--color-dark-06);
+  border-bottom: var(--border);
+  border-top: var(--border);
+  overflow: hidden;
+
+  &__list {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+
+    @include scroll(0, -50%);
+
+    &-alt {
+      gap: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-reverse {
+      animation: scroll 20s linear(1, 0) infinite;
+    }
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-transform: uppercase;
+
+    &-alt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-transform: uppercase;
+    }
+  }
+}

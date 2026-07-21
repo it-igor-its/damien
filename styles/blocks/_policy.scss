@@ -1,0 +1,30 @@
+@use '../helpers' as *;
+
+.policy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 20px;
+
+  @include mobile {
+    flex-direction: column;
+    row-gap: 16px;
+  }
+
+  &__terms {
+    color: var(--color-grey-50);
+
+    a:not(:last-child) {
+      padding-right: 11px;
+      border-right: var(--border);
+    }
+
+    a:last-child {
+      padding-left: 11px;
+    }
+  }
+
+  &__copyright {
+    color: var(--color-grey-50);
+  }
+}

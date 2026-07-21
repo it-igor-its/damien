@@ -1,0 +1,110 @@
+@use '../helpers' as *;
+
+.arrow {
+  display: flex;
+  gap: 16px;
+  border: var(--border);
+  padding: 8px;
+  border-radius: 100px;
+
+
+
+  &__mobile {
+    @include mobile-above {
+      @include visually-hidden();
+    }
+  }
+
+  &__desktop {
+    @include mobile {
+      @include visually-hidden();
+    }
+  }
+
+  &__left,
+  &__right {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+
+      width: 12px;
+      height: 2px;
+
+      background-color: var(--color-white);
+
+      left: 50%;
+      top: 50%;
+
+      transform-origin: left center;
+    }
+  }
+
+  &__left {
+    &::before,
+    &::after {
+      transform-origin: left center;
+    }
+
+    &::before {
+      transform: translate(-50%, -100%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  }
+
+  &__right {
+    &::before,
+    &::after {
+      transform-origin: right center;
+    }
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -100%) rotate(-45deg);
+    }
+  }
+
+  &__collapse {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    border: var(--border);
+    transition: var(--transition-duration);
+    position: relative;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transition: transform 0.3s ease;
+      transform: translate(-50%, 170%) rotate(45deg);
+      left: 50%;
+      right: 50%;
+    }
+
+    &:hover {
+      background: var(--gradient);
+    }
+  }
+
+
+
+
+}

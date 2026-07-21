@@ -1,0 +1,50 @@
+@use '../helpers' as *;
+
+.feedback {
+  &__item {
+    row-gap: 30px;
+    background-image: url("../images/feedback-background.png");
+    border: var(--border);
+    border-radius: 12px;
+    padding: 40px;
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 26px;
+  }
+
+  &__name {
+    @include fluid-text(20, 16);
+
+    font-weight: 500;
+    line-height: 150%;
+    color: var(--color-grey-90);
+  }
+
+  &__address {
+    @include fluid-text(18, 14);
+
+    line-height: 150%;
+    color: var(--color-grey-40);
+  }
+
+  &__star {
+    display: flex;
+    column-gap: 5px;
+
+    &-absent {
+      filter: grayscale(1);
+    }
+  }
+
+  &__comment {
+    @include fluid-text(20, 16);
+
+    font-weight: 500;
+    line-height: 150%;
+    color: var(--color-grey-90);
+  }
+}

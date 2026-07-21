@@ -1,0 +1,105 @@
+@use '../helpers' as *;
+
+.card {
+  border: var(--border);
+  border-radius: 20px;
+
+  &__inner {
+    display: flex;
+    row-gap: 20px;
+    flex-direction: column;
+    padding: 40px;
+
+    &:not(:last-child) {
+      border-bottom: var(--border);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  &__contact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+
+    @include mobile {
+      grid-template-columns: repeat(1, 4fr);
+    }
+
+    &-label {
+      @include fluid-text(18, 14);
+
+      font-weight: 500;
+      line-height: 150%;
+      color: var(--color-grey-90);
+
+      &-1{
+        @include mobile {
+          order: 1;
+        }
+      }
+
+      &-2 {
+        @include mobile {
+          order: 3;
+        }
+      }
+
+      &-3 {
+        @include mobile {
+          order: 2;
+        }
+      }
+
+      &-4 {
+        @include mobile {
+          order: 4;
+        }
+      }
+
+    }
+
+    &-info {
+      @include fluid-text(20, 16);
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+
+    @include tablet {
+      flex-direction: column;
+    }
+
+    @include mobile {
+      align-items: flex-start;
+    }
+  }
+
+  &__unloading {
+    display: flex;
+    gap: 16px;
+
+    @include mobile {
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+
+    .button {
+      width: 174px;
+
+      @include mobile {
+        width: 100%;
+      }
+    }
+  }
+
+}

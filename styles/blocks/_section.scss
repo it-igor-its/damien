@@ -1,0 +1,15 @@
+@use '../helpers' as *;
+
+.section {
+  &:not(:last-child) {
+    margin-bottom: 200px;
+
+    @include tablet {
+      margin-bottom: 150px;
+    }
+
+    @include mobile {
+      margin-bottom: 80px;
+    }
+  }
+}

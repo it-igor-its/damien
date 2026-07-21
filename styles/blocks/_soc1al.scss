@@ -1,0 +1,28 @@
+@use '../helpers' as *;
+
+.soc1al {
+
+  &__inner {
+    display: inline-flex;
+    column-gap: 16px;
+    border: var(--border);
+    padding: 10px;
+    border-radius: 100px;
+    background-color: var(--color-dark-03);
+
+    @include thousand {
+      column-gap: 8px;
+    }
+
+    &-image {
+      padding: 14px;
+      border-radius: 50%;
+      height: auto;
+      flex-shrink: 0;
+
+      @include thousand {
+        padding: 8px;
+      }
+    }
+  }
+}

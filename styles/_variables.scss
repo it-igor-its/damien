@@ -1,0 +1,44 @@
+:root {
+  --color-dark-03: #070708;
+  --color-dark-06: #0E0E10;
+  --color-dark-12: #1C1C21;
+  --color-grey-40: #62646C;
+  --color-grey-50: #797C86;
+  --color-grey-70: #AFB0B6;
+  --color-grey-80: #CACACE;
+  --color-grey-90: #E4E4E6;
+  --color-grey-95: #F2F2F3;
+  --color-white: #FFFFFF;
+  --color-purple-55: #4A2CED;
+
+  --gradient: linear-gradient(var(--color-dark-12),
+    var(--color-dark-12)) padding-box,
+    linear-gradient(
+      150deg,
+      rgba(47,47,55,1) 28%,
+      rgba(47,47,55,0) 100%
+    ) border-box;
+
+  --gradient-alt: linear-gradient(var(--color-dark-03),
+  var(--color-dark-03)) padding-box,
+  linear-gradient(
+    150deg,
+    rgba(47,47,55,1) 28%,
+    rgba(47,47,55,0) 100%
+  ) border-box;
+
+
+  --border-radius: 10px;
+  --border-mobile: 8px;
+  --border-radius-purple: 100px;
+
+  --border: 1px solid var(--color-dark-12);
+
+  --button-height: 59px;
+  --button-height-alt: 63px;
+
+  --container-width: 1596px;
+  --container-padding-x: 16px;
+
+  --transition-duration: 0.2s;
+}

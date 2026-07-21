@@ -1,0 +1,63 @@
+@use '../helpers' as *;
+
+.burger-button {
+  width: 68px;
+  height: 68px;
+  background: currentColor;
+  margin-right: calc(var(--container-padding-x) * -1);
+  border: none;
+
+  &:not(.is-active) {
+    border-left: var(--border);
+    border-top: var(--border);
+    border-top-left-radius: 10px;
+  }
+
+  @include mobile-above {
+    @include visually-hidden;
+  }
+
+  @include mobile {
+    z-index: 2;
+    background-color: inherit;
+  }
+
+  &.is-active {
+    .burger-button__line {
+      &:first-child {
+        rotate: 45deg;
+        transform-origin: 0;
+        translate: 3px -1px;
+      }
+
+      &:nth-child(2) {
+        rotate: -45deg;
+      }
+
+      &:last-child {
+        width: 0;
+      }
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: 4px;
+    width: fit-content;
+    align-items: flex-end;
+    margin: auto;
+  }
+
+  &__line {
+    width: 21px;
+    height: 2px;
+    background-color: var(--color-white);
+    border-radius: 1px;
+    transition-duration: var(--transition-duration);
+
+    &:last-child {
+      width: 11px;
+    }
+  }
+}

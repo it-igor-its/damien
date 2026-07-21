@@ -1,0 +1,9 @@
+@use '../helpers' as *;
+
+.collapse-content {
+
+  &:not(.is-collapse) {
+    max-height: 0;
+  }
+
+}
